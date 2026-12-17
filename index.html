@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brief sitio web · Rodent Control · ISI LABS</title>
+<meta name="description" content="Formulario de levantamiento para el sitio web de Rodent Control, empresa de control de plagas. Desarrollado por ISI LABS.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B1F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236C3CE9'/%3E%3Cstop offset='1' stop-color='%23FF2E6D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='44' height='44' rx='12' fill='url(%23g)'/%3E%3Crect x='18' y='19' width='8' height='16' rx='2' fill='%23fff'/%3E%3Cpolygon points='19,15 27,8 31,11 23,18' fill='%2319E5B6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ISI LABS · Brief de sitio web
+   Paleta de marca: azul noche #0B0B1F · violeta #6C3CE9
+   magenta #FF2E6D · menta #19E5B6
+   ========================================================= */
+:root{
+  --noche:#0B0B1F; --noche-2:#121231; --noche-3:#1A1A40;
+  --violeta:#6C3CE9; --magenta:#FF2E6D; --menta:#19E5B6;
+  --texto:#F2F1FA; --texto-2:#B9B7D3; --texto-3:#7F7CA3;
+  --borde:rgba(255,255,255,.09); --borde-2:rgba(255,255,255,.18);
+  --error:#FF6B8E; --aviso:#FFC857;
+  --radio:16px;
+  --grad:linear-gradient(135deg,var(--violeta),var(--magenta));
+  --f-tit:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-txt:'Inter Tight',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--f-txt);background:var(--noche);color:var(--texto);
+  min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 110% -10%,rgba(108,60,233,.28),transparent 60%),
+    radial-gradient(700px 420px at -10% 110%,rgba(255,46,109,.14),transparent 60%);
+  background-attachment:fixed;
+}
+a{color:var(--menta)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+/* ---------- Encabezado ---------- */
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,11,31,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--borde)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;height:40px}
+.logo svg{height:40px;width:auto}
+.cliente-chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-2);border:1px solid var(--borde-2);border-radius:999px;padding:6px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+.cliente-chip b{color:var(--menta);font-weight:600}
+.progreso{padding:0 0 12px}
+.prog-meta{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--texto-3);margin-bottom:6px;letter-spacing:.04em}
+.prog-meta .guardado{color:var(--menta);opacity:0;transition:opacity .3s}
+.prog-meta .guardado.on{opacity:1}
+.barra{height:6px;background:var(--noche-3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violeta),var(--magenta),var(--menta));border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- Pasos ---------- */
+main{padding:26px 0 140px}
+.step{display:none;animation:entra .35s ease}
+.step.activo{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--f-mono);font-size:12px;color:var(--menta);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+h1,h2{font-family:var(--f-tit);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(34px,7vw,58px);margin-bottom:16px}
+h2{font-size:clamp(26px,5vw,38px);margin-bottom:8px}
+h1 em,h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--texto-2);font-size:17px;max-width:640px;margin-bottom:26px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));border:1px solid var(--borde);border-radius:var(--radio);padding:22px;margin-bottom:16px}
+.card h3{font-family:var(--f-tit);font-size:19px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h3 .n{font-family:var(--f-mono);font-size:11px;color:var(--noche);background:var(--menta);border-radius:6px;padding:2px 7px}
+
+/* ---------- Campos ---------- */
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl .req{color:var(--magenta);margin-left:3px}
+.ayuda{display:block;font-size:13px;color:var(--texto-3);margin:-2px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=number],input[type=date],select,textarea{
+  width:100%;min-height:50px;padding:13px 15px;font:inherit;font-size:16px;color:var(--texto);
+  background:var(--noche-2);border:1.5px solid var(--borde-2);border-radius:12px;outline:none;transition:border-color .2s,box-shadow .2s;
+  -webkit-appearance:none;appearance:none;
+}
+textarea{min-height:110px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--texto-2) 50%),linear-gradient(135deg,var(--texto-2) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+input::placeholder,textarea::placeholder{color:var(--texto-3)}
+input:focus,select:focus,textarea:focus{border-color:var(--violeta);box-shadow:0 0 0 4px rgba(108,60,233,.25)}
+input[type=date]{color-scheme:dark}
+.field.invalido input,.field.invalido select,.field.invalido textarea{border-color:var(--error)}
+.field.invalido .chips{outline:1.5px solid var(--error);outline-offset:6px;border-radius:12px}
+.msg-error{display:none;color:var(--error);font-size:13px;margin-top:6px}
+.field.invalido .msg-error{display:block}
+
+/* Chips (checkbox / radio) */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer;user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 15px;border:1.5px solid var(--borde-2);border-radius:999px;font-size:15px;color:var(--texto-2);background:var(--noche-2);transition:all .18s}
+.chip span::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid var(--texto-3);flex:none;transition:all .18s}
+.chip input[type=radio]+span::before{border-radius:50%}
+.chip input:checked+span{border-color:var(--violeta);color:var(--texto);background:rgba(108,60,233,.18)}
+.chip input:checked+span::before{background:var(--menta);border-color:var(--menta);box-shadow:inset 0 0 0 3px var(--noche-2)}
+.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(108,60,233,.35)}
+
+/* Tarjetas de opción (servicios / funcionalidades) */
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.opciones{grid-template-columns:1fr}}
+.opcion{position:relative;cursor:pointer;display:block}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion .caja{display:block;height:100%;padding:14px 14px 14px 46px;border:1.5px solid var(--borde-2);border-radius:14px;background:var(--noche-2);transition:all .18s;position:relative}
+.opcion .caja::before{content:"";position:absolute;left:15px;top:16px;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--texto-3);transition:all .18s}
+.opcion .t{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-bottom:4px}
+.opcion .d{display:block;font-size:13px;color:var(--texto-3);line-height:1.4}
+.opcion .tag{display:inline-block;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--noche);background:var(--menta);border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.opcion input:checked+.caja{border-color:var(--violeta);background:rgba(108,60,233,.16)}
+.opcion input:checked+.caja::before{background:var(--menta);border-color:var(--menta);box-shadow:inset 0 0 0 3px var(--noche-2)}
+.opcion input:focus-visible+.caja{box-shadow:0 0 0 4px rgba(108,60,233,.35)}
+
+/* Notas de experto */
+.nota{display:flex;gap:12px;padding:14px 16px;border-radius:14px;margin:4px 0 18px;font-size:14px;color:var(--texto-2);background:rgba(25,229,182,.07);border:1px solid rgba(25,229,182,.25)}
+.nota.aviso{background:rgba(255,200,87,.07);border-color:rgba(255,200,87,.3)}
+.nota .ico{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:13px;color:var(--noche);background:var(--menta)}
+.nota.aviso .ico{background:var(--aviso)}
+.nota b{color:var(--texto)}
+
+/* Precarga LinkedIn */
+.precarga{font-family:var(--f-mono);font-size:11px;color:var(--menta);letter-spacing:.04em;margin-left:6px;font-weight:400}
+
+/* Subida de archivos */
+.drop{display:block;border:1.5px dashed var(--borde-2);border-radius:14px;padding:18px;text-align:center;background:var(--noche-2);cursor:pointer;transition:all .2s}
+.drop:hover,.drop.sobre{border-color:var(--menta);background:rgba(25,229,182,.06)}
+.drop input{display:none}
+.drop .t{font-weight:600}
+.drop .d{font-size:13px;color:var(--texto-3)}
+.lista-arch{list-style:none;margin-top:10px;display:grid;gap:6px}
+.lista-arch li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:8px 12px;border-radius:10px;background:var(--noche-3)}
+.lista-arch li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista-arch li small{font-family:var(--f-mono);color:var(--texto-3);flex:none}
+.lista-arch li button{flex:none;background:none;border:0;color:var(--error);font-size:18px;cursor:pointer;width:30px;height:30px}
+
+/* Bienvenida */
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 26px}
+.pill{font-family:var(--f-mono);font-size:12px;padding:8px 12px;border-radius:999px;border:1px solid var(--borde-2);color:var(--texto-2)}
+.pill b{color:var(--texto)}
+.pasos-lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.pasos-lista{grid-template-columns:1fr}}
+.pasos-lista li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--noche-2);font-size:14px;color:var(--texto-2)}
+.pasos-lista li i{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--menta);width:22px}
+
+/* Resumen */
+.resumen-sec{margin-bottom:18px}
+.resumen-sec h4{font-family:var(--f-tit);font-size:17px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.resumen-sec h4 button{font:500 12px var(--f-mono);color:var(--menta);background:none;border:1px solid rgba(25,229,182,.35);border-radius:8px;padding:5px 10px;cursor:pointer}
+.resumen-sec dl{display:grid;grid-template-columns:minmax(140px,38%) 1fr;gap:6px 14px;font-size:14px}
+@media(max-width:640px){.resumen-sec dl{grid-template-columns:1fr}.resumen-sec dd{margin-bottom:8px}}
+.resumen-sec dt{color:var(--texto-3)}
+.resumen-sec dd{color:var(--texto);white-space:pre-wrap;word-break:break-word}
+.vacio{color:var(--texto-3)!important;font-style:italic}
+
+/* ---------- Navegación inferior ---------- */
+nav.pie{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,11,31,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--borde);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.pie-in{display:flex;gap:10px;align-items:center}
+.btn{min-height:52px;padding:0 22px;border-radius:14px;font:700 16px var(--f-txt);cursor:pointer;border:0;transition:transform .12s,opacity .2s,box-shadow .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--texto-2);border:1.5px solid var(--borde-2)}
+.btn-pri{flex:1;background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(255,46,109,.6)}
+.btn-menta{background:var(--menta);color:var(--noche)}
+.pie-in .espacio{flex:1}
+
+/* ---------- Overlay envío / éxito ---------- */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(11,11,31,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.overlay.on{display:flex}
+.overlay .box{max-width:520px;width:100%;text-align:center}
+.spinner{width:56px;height:56px;border-radius:50%;border:4px solid var(--noche-3);border-top-color:var(--menta);margin:0 auto 20px;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.overlay h2{margin-bottom:10px}
+.overlay p{color:var(--texto-2)}
+.folio{display:inline-block;font-family:var(--f-mono);font-size:22px;color:var(--menta);border:1.5px solid var(--menta);border-radius:12px;padding:10px 18px;margin:18px 0}
+.check{width:72px;height:72px;border-radius:22px;background:var(--grad);display:grid;place-items:center;margin:0 auto 20px;font-size:36px;color:#fff}
+.det-envio{font-family:var(--f-mono);font-size:12px;color:var(--texto-3);margin-top:12px;min-height:18px}
+.acciones-ok{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:60;background:var(--noche-3);border:1px solid var(--borde-2);color:var(--texto);padding:12px 18px;border-radius:12px;font-size:14px;transition:all .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer.firma{text-align:center;font-family:var(--f-mono);font-size:11px;color:var(--texto-3);letter-spacing:.08em;padding:10px 0 0}
+
+/* ---------- Impresión (copia en PDF) ---------- */
+@media print{
+  body{background:#fff;color:#111}
+  header.top,nav.pie,.overlay,.toast{display:none!important}
+  .step{display:none!important}
+  .step[data-id=revision]{display:block!important}
+  .step[data-id=revision] .no-print{display:none!important}
+  .card{border:1px solid #ddd;background:#fff}
+  .resumen-sec dt{color:#555}.resumen-sec dd{color:#111}
+  h2 em{color:#6C3CE9;-webkit-text-fill-color:#6C3CE9}
+}
+</style>
+</head>
+<body>
+
+<!-- =================== ENCABEZADO =================== -->
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <a class="logo" href="#" aria-label="ISI LABS">
+        <!-- Logo ISI LABS (SVG inline). Para usar el logo oficial, define CONFIG.LOGO_URL -->
+        <svg id="logoSvg" viewBox="0 0 168 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ISI LABS">
+          <defs>
+            <linearGradient id="isiGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6C3CE9"/><stop offset="1" stop-color="#FF2E6D"/>
+            </linearGradient>
+          </defs>
+          <rect width="44" height="44" rx="12" fill="url(#isiGrad)"/>
+          <rect x="18" y="19" width="8" height="16" rx="2" fill="#fff"/>
+          <polygon points="19,15 27,8 31,11 23,18" fill="#19E5B6"/>
+          <text x="56" y="25" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="800" font-size="25" fill="#F2F1FA" letter-spacing="-0.5">ísi</text>
+          <text x="57" y="39" font-family="JetBrains Mono, monospace" font-weight="600" font-size="9" fill="#19E5B6" letter-spacing="4.2">LABS</text>
+        </svg>
+      </a>
+      <div class="cliente-chip">Brief web · <b id="chipCliente">Rodent Control</b></div>
+    </div>
+    <div class="progreso">
+      <div class="prog-meta"><span id="progTxt">Inicio</span><span class="guardado" id="guardado">● Borrador guardado</span></div>
+      <div class="barra"><i id="progBar"></i></div>
+    </div>
+  </div>
+</header>
+
+<!-- =================== FORMULARIO =================== -->
+<main>
+<div class="wrap">
+<form id="brief" novalidate autocomplete="on">
+
+<!-- ========== 0 · BIENVENIDA ========== -->
+<section class="step" data-id="inicio" data-titulo="Inicio">
+  <div class="kicker">ISI LABS · Levantamiento de proyecto</div>
+  <h1>Hola equipo Rodent Control, armemos su <em>sitio web</em>.</h1>
+  <p class="lead">Este formulario reúne todo lo que necesitamos para diseñar una web que aparezca en Google cuando alguien busque "control de plagas" en su zona y que convierta esas visitas en llamadas y cotizaciones. Incluye sugerencias pensadas para el rubro: márquenlas si les hacen sentido.</p>
+  <div class="hero-meta">
+    <span class="pill">⏱ <b>15–20 min</b></span>
+    <span class="pill">💾 Se guarda solo en este dispositivo</span>
+    <span class="pill">📱 Se puede llenar desde el celular</span>
+  </div>
+  <div class="card">
+    <h3>Lo que vamos a cubrir</h3>
+    <ul class="pasos-lista" id="listaPasos"></ul>
+  </div>
+  <div class="nota">
+    <span class="ico">i</span>
+    <div>Precargamos algunos datos desde una <b>propuesta comercial</b> de ustedes (marcados con <span class="precarga" style="margin:0">◆ Propuesta</span>). Revísenlos y corrijan lo que no calce. Si no saben algo, déjenlo en blanco: lo vemos juntos en la reunión.</div>
+  </div>
+</section>
+
+<!-- ========== 1 · LA EMPRESA ========== -->
+<section class="step" data-id="empresa" data-titulo="La empresa">
+  <div class="kicker">Paso 1</div>
+  <h2>La <em>empresa</em></h2>
+  <p class="lead">Datos de contacto y de la marca. Estos datos van en el pie de la web y en Google: deben ser idénticos en todas partes.</p>
+
+  <div class="card">
+    <h3><span class="n">01</span> Quién completa este formulario</h3>
+    <div class="grid2">
+      <div class="field" data-key="nombre">
+        <label class="lbl" for="nombre">Tu nombre<span class="req">*</span></label>
+        <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Nombre y apellido">
+        <span class="msg-error">Indica tu nombre.</span>
+      </div>
+      <div class="field" data-key="cargo">
+        <label class="lbl" for="cargo">Cargo</label>
+        <input type="text" id="cargo" name="cargo" placeholder="Ej: Dueño, gerente, director técnico">
+      </div>
+      <div class="field" data-key="email">
+        <label class="lbl" for="email">Correo<span class="req">*</span><span class="precarga">◆ Propuesta</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email" value="rodent.control22@gmail.com">
+        <span class="msg-error">Ingresa un correo válido.</span>
+      </div>
+      <div class="field" data-key="telefono">
+        <label class="lbl" for="telefono">Teléfono / WhatsApp<span class="req">*</span><span class="precarga">◆ Propuesta</span></label>
+        <input type="tel" id="telefono" name="telefono" required autocomplete="tel" value="+56 9 9790 2891">
+        <span class="msg-error">Ingresa un teléfono de contacto.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">02</span> Datos de la empresa</h3>
+    <div class="grid2">
+      <div class="field" data-key="nombre_comercial">
+        <label class="lbl" for="nombre_comercial">Nombre comercial<span class="precarga">◆ Propuesta</span></label>
+        <input type="text" id="nombre_comercial" name="nombre_comercial" value="Rodent Control">
+      </div>
+      <div class="field" data-key="razon_social">
+        <label class="lbl" for="razon_social">Razón social<span class="precarga">◆ Propuesta</span></label>
+        <input type="text" id="razon_social" name="razon_social" value="Rodent Control SpA">
+      </div>
+      <div class="field" data-key="rut">
+        <label class="lbl" for="rut">RUT<span class="precarga">◆ Propuesta</span></label>
+        <input type="text" id="rut" name="rut" value="77.689.548-2">
+      </div>
+      <div class="field" data-key="eslogan">
+        <label class="lbl" for="eslogan">Eslogan o bajada<span class="precarga">◆ Propuesta</span></label>
+        <input type="text" id="eslogan" name="eslogan" value="Manejo de plagas">
+      </div>
+    </div>
+    <div class="field" data-key="direccion">
+      <label class="lbl" for="direccion">Dirección<span class="precarga">◆ Propuesta</span></label>
+      <input type="text" id="direccion" name="direccion" value="Las Garzas N° 997, Peñaflor, Región Metropolitana">
+    </div>
+    <div class="field" data-key="direccion_publica">
+      <label class="lbl">¿Atienden público en esa dirección?</label>
+      <div class="chips" data-name="direccion_publica">
+        <label class="chip"><input type="radio" name="direccion_publica" value="Sí, se puede mostrar"><span>Sí, se puede mostrar</span></label>
+        <label class="chip"><input type="radio" name="direccion_publica" value="No, es domicilio / oficina: solo vamos a terreno"><span>No, solo vamos a terreno</span></label>
+      </div>
+    </div>
+    <div class="nota"><span class="ico">G</span><div>Si no atienden público, en Google se configura como <b>"empresa de servicio a domicilio"</b>: se oculta la dirección y se indica la zona de cobertura. Es lo correcto para el rubro y evita que Google suspenda la ficha.</div></div>
+    <div class="grid2">
+      <div class="field" data-key="horario">
+        <label class="lbl" for="horario">Horario de atención</label>
+        <input type="text" id="horario" name="horario" placeholder="Ej: Lun–Sáb 8:00–20:00">
+      </div>
+      <div class="field" data-key="anio_inicio">
+        <label class="lbl" for="anio_inicio">¿Desde qué año trabajan en el rubro?</label>
+        <input type="number" id="anio_inicio" name="anio_inicio" min="1950" max="2030" inputmode="numeric" placeholder="Ej: 2018">
+      </div>
+    </div>
+    <div class="field" data-key="urgencias">
+      <label class="lbl">Disponibilidad</label>
+      <div class="chips" data-name="urgencias">
+        <label class="chip"><input type="checkbox" name="urgencias" value="Urgencias 24/7"><span>Urgencias 24/7</span></label>
+        <label class="chip"><input type="checkbox" name="urgencias" value="Fines de semana y festivos"><span>Fines de semana y festivos</span></label>
+        <label class="chip"><input type="checkbox" name="urgencias" value="Servicios nocturnos (fuera de horario laboral del cliente)"><span>Servicios nocturnos</span></label>
+        <label class="chip"><input type="checkbox" name="urgencias" value="Visita el mismo día"><span>Visita el mismo día</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="equipo">
+      <label class="lbl" for="equipo">¿Cuántas personas trabajan en terreno? ¿Tienen vehículos rotulados?</label>
+      <input type="text" id="equipo" name="equipo" placeholder="Ej: 3 técnicos, 2 camionetas con logo">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">03</span> Enfoque de la web</h3>
+    <div class="field" data-key="objetivo">
+      <label class="lbl">¿Qué tipo de cliente quieren atraer principalmente?<span class="req">*</span></label>
+      <div class="chips" data-name="objetivo" data-required-group>
+        <label class="chip"><input type="radio" name="objetivo" value="Empresas (contratos y programas)"><span>Empresas (contratos y programas)</span></label>
+        <label class="chip"><input type="radio" name="objetivo" value="Hogares (servicios puntuales)"><span>Hogares (servicios puntuales)</span></label>
+        <label class="chip"><input type="radio" name="objetivo" value="Ambos"><span>Ambos</span></label>
+      </div>
+      <span class="msg-error">Elige una opción.</span>
+    </div>
+    <div class="nota" data-if="objetivo=Ambos"><span class="ico">i</span><div>Recomendamos <b>dos entradas claras</b> desde la portada: "Para mi hogar" y "Para mi empresa". El hogar busca rapidez y precio; la empresa busca respaldo legal, certificados y programa mensual. Mezclar ambos mensajes en una sola página baja la conversión de los dos.</div></div>
+    <div class="field" data-key="tiene_logo">
+      <label class="lbl">Logo</label>
+      <div class="chips" data-name="tiene_logo">
+        <label class="chip"><input type="radio" name="tiene_logo" value="Tenemos el archivo original (AI, SVG, PDF o PNG grande)"><span>Tenemos el archivo original</span></label>
+        <label class="chip"><input type="radio" name="tiene_logo" value="Solo tenemos versiones pequeñas o en Word/PDF"><span>Solo versiones pequeñas</span></label>
+        <label class="chip"><input type="radio" name="tiene_logo" value="Queremos que ISI lo redibuje o renueve"><span>Que ISI lo redibuje o renueve</span></label>
+      </div>
+    </div>
+    <div class="nota aviso"><span class="ico">!</span><div>El logo actual tiene ilustraciones finas (ratón, insectos) que en un celular o en el ícono del navegador se ven muy pequeñas. Probablemente conviene una <b>versión simplificada</b> para la web y redes, manteniendo la original para documentos. Lo vemos en la reunión.</div></div>
+    <div class="field" data-key="marca_inapi">
+      <label class="lbl">¿La marca "Rodent Control" está registrada en INAPI?</label>
+      <div class="chips" data-name="marca_inapi">
+        <label class="chip"><input type="radio" name="marca_inapi" value="Sí"><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="marca_inapi" value="En trámite"><span>En trámite</span></label>
+        <label class="chip"><input type="radio" name="marca_inapi" value="No / no sé"><span>No / no sé</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2 · AUTORIZACIONES Y RESPALDO ========== -->
+<section class="step" data-id="respaldo" data-titulo="Autorizaciones y respaldo">
+  <div class="kicker">Paso 2</div>
+  <h2>Autorizaciones y <em>respaldo</em></h2>
+  <p class="lead">En control de plagas, la confianza se gana con papeles en regla. Esto es lo primero que revisa una empresa antes de contratar, y lo que más diferencia a una empresa formal de un "fumigador" informal.</p>
+
+  <div class="card">
+    <h3><span class="n">01</span> Autorización sanitaria</h3>
+    <div class="grid2">
+      <div class="field" data-key="resolucion">
+        <label class="lbl" for="resolucion">N° de Resolución Sanitaria<span class="precarga">◆ Propuesta</span></label>
+        <input type="text" id="resolucion" name="resolucion" value="Resolución Exenta N° 2613252368">
+      </div>
+      <div class="field" data-key="resolucion_seremi">
+        <label class="lbl" for="resolucion_seremi">SEREMI que la emitió y fecha</label>
+        <input type="text" id="resolucion_seremi" name="resolucion_seremi" placeholder="Ej: SEREMI de Salud RM, marzo 2022">
+      </div>
+    </div>
+    <div class="nota"><span class="ico">✓</span><div>Las empresas aplicadoras de plaguicidas necesitan <b>autorización sanitaria de la SEREMI de Salud</b> (DS 157 de 2005). Mostrar el número de resolución en la portada y en el pie, con la copia disponible para descarga, es el factor de confianza más fuerte para clientes empresa, administradores de condominios y auditores.</div></div>
+    <div class="grid2">
+      <div class="field" data-key="director_tecnico">
+        <label class="lbl" for="director_tecnico">Director/a técnico/a responsable</label>
+        <input type="text" id="director_tecnico" name="director_tecnico" placeholder="Nombre y profesión">
+      </div>
+      <div class="field" data-key="mostrar_director">
+        <label class="lbl">¿Lo mostramos en la web?</label>
+        <div class="chips" data-name="mostrar_director">
+          <label class="chip"><input type="radio" name="mostrar_director" value="Sí, con nombre y foto"><span>Sí, con foto</span></label>
+          <label class="chip"><input type="radio" name="mostrar_director" value="Solo nombre y profesión"><span>Solo nombre</span></label>
+          <label class="chip"><input type="radio" name="mostrar_director" value="No"><span>No</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="field" data-key="respaldos">
+      <label class="lbl">¿Qué otros respaldos tienen?</label>
+      <div class="chips" data-name="respaldos">
+        <label class="chip"><input type="checkbox" name="respaldos" value="Productos registrados en ISP" checked><span>Productos registrados en ISP</span></label>
+        <label class="chip"><input type="checkbox" name="respaldos" value="Certificado de aplicación por cada servicio" checked><span>Certificado de aplicación por servicio</span></label>
+        <label class="chip"><input type="checkbox" name="respaldos" value="Seguro de responsabilidad civil"><span>Seguro de responsabilidad civil</span></label>
+        <label class="chip"><input type="checkbox" name="respaldos" value="Personal capacitado y con credencial"><span>Personal capacitado y con credencial</span></label>
+        <label class="chip"><input type="checkbox" name="respaldos" value="Hojas de seguridad (HDS) disponibles"><span>Hojas de seguridad (HDS)</span></label>
+        <label class="chip"><input type="checkbox" name="respaldos" value="Informes MIP para auditorías (HACCP, BRC, ISO)"><span>Informes para auditorías (HACCP, BRC, ISO)</span></label>
+        <label class="chip"><input type="checkbox" name="respaldos" value="Inscrito en Mercado Público / ChileProveedores"><span>Mercado Público / ChileProveedores</span></label>
+        <label class="chip"><input type="checkbox" name="respaldos" value="Certificación ISO propia"><span>Certificación ISO propia</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="respaldos_detalle">
+      <label class="lbl" for="respaldos_detalle">Detalle de seguros, cursos o certificaciones</label>
+      <textarea id="respaldos_detalle" name="respaldos_detalle" rows="3" placeholder="Ej: Seguro RC por 1.000 UF con [aseguradora]; curso de aplicador de plaguicidas; capacitación en manejo de hantavirus"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">02</span> Productos y seguridad</h3>
+    <div class="field" data-key="productos">
+      <label class="lbl" for="productos">Productos y métodos que usan habitualmente<span class="precarga">◆ Propuesta</span></label>
+      <textarea id="productos" name="productos" rows="4">Rodenticidas en tubos cebaderos con principio activo Brodifacoum o Bromadiolona (0,005 % p/p), dosis de 10 o 25 g por tubo.
+Desinsectación por pulverización con productos certificados por ISP (arañas, moscas, zancudos).
+Sanitización de áreas comunes con producto reconocido por ISP.</textarea>
+    </div>
+    <div class="field" data-key="seguridad">
+      <label class="lbl" for="seguridad">¿Qué medidas toman con personas, niños y mascotas?<span class="precarga">◆ Propuesta</span></label>
+      <span class="ayuda">Es una de las preguntas más buscadas en Google ("¿es peligrosa la fumigación para mi perro?"). Con su respuesta armamos una sección y preguntas frecuentes.</span>
+      <textarea id="seguridad" name="seguridad" rows="3">Desinsectación después de la jornada; no se puede ingresar al recinto en un mínimo de 3 horas.</textarea>
+    </div>
+    <div class="field" data-key="garantia">
+      <label class="lbl" for="garantia">¿Ofrecen garantía?</label>
+      <input type="text" id="garantia" name="garantia" placeholder="Ej: si la plaga vuelve dentro de 30 días, re-aplicamos sin costo">
+    </div>
+    <div class="nota aviso"><span class="ico">!</span><div>En la web evitaremos frases como <b>"100 % inocuo", "sin ningún riesgo" o "eliminación garantizada para siempre"</b>: los rodenticidas e insecticidas son tóxicos por definición, y una promesa absoluta puede considerarse publicidad engañosa (Ley del Consumidor). Funciona mejor algo verificable: "productos registrados en ISP, aplicados por personal capacitado, con certificado".</div></div>
+  </div>
+</section>
+
+<!-- ========== 3 · SERVICIOS Y PLAGAS ========== -->
+<section class="step" data-id="servicios" data-titulo="Servicios y plagas">
+  <div class="kicker">Paso 3</div>
+  <h2>Servicios y <em>plagas</em></h2>
+  <p class="lead">Cada servicio y cada plaga importante tendrá su propia página: así Google los muestra cuando alguien busca exactamente eso ("control de chinches", "desratización de bodegas").</p>
+
+  <div class="card">
+    <h3><span class="n">01</span> Servicios</h3>
+    <div class="field" data-key="servicios">
+      <span class="lbl">Selecciona los servicios que ofrecen o quieren ofrecer<span class="req">*</span></span>
+      <div class="opciones" id="gridServicios" data-name="servicios" data-required-group></div>
+      <span class="msg-error">Elige al menos un servicio.</span>
+    </div>
+    <div class="field" data-key="servicios_otros">
+      <label class="lbl" for="servicios_otros">Otros servicios no listados</label>
+      <textarea id="servicios_otros" name="servicios_otros" rows="2"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">02</span> Plagas que controlan</h3>
+    <div class="field" data-key="plagas">
+      <span class="lbl">Marca todas las que atienden</span>
+      <div class="chips" id="chipsPlagas" data-name="plagas"></div>
+    </div>
+    <div class="field" data-key="plagas_frecuentes">
+      <label class="lbl" for="plagas_frecuentes">¿Cuáles son las 3 plagas que más les piden?</label>
+      <input type="text" id="plagas_frecuentes" name="plagas_frecuentes" placeholder="Ej: ratones, arañas de rincón, cucarachas">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">03</span> Foco comercial y precios</h3>
+    <div class="field" data-key="servicio_estrella">
+      <label class="lbl" for="servicio_estrella">Su servicio estrella (el que más quieren vender)</label>
+      <input type="text" id="servicio_estrella" name="servicio_estrella" placeholder="Ej: Programa mensual de control de plagas para bodegas y empresas">
+    </div>
+    <div class="field" data-key="modalidad">
+      <label class="lbl">Modalidades que ofrecen</label>
+      <div class="chips" data-name="modalidad">
+        <label class="chip"><input type="checkbox" name="modalidad" value="Servicio único / puntual"><span>Servicio único / puntual</span></label>
+        <label class="chip"><input type="checkbox" name="modalidad" value="Contrato mensual"><span>Contrato mensual</span></label>
+        <label class="chip"><input type="checkbox" name="modalidad" value="Contrato bimestral o trimestral"><span>Bimestral o trimestral</span></label>
+        <label class="chip"><input type="checkbox" name="modalidad" value="Programa anual MIP"><span>Programa anual MIP</span></label>
+        <label class="chip"><input type="checkbox" name="modalidad" value="Inspección / diagnóstico gratis"><span>Inspección gratis</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="productos_propios">
+      <label class="lbl" for="productos_propios">Productos propios o destacados<span class="precarga">◆ Propuesta</span></label>
+      <textarea id="productos_propios" name="productos_propios" rows="3">Tubo cebadero metálico: durable, reutilizable y reciclable. 0,14 UF por unidad (mínimo 15), incluye rodenticida, instalación y certificación.</textarea>
+    </div>
+    <div class="field" data-key="precios">
+      <label class="lbl">¿Mostramos precios en la web?</label>
+      <div class="chips" data-name="precios">
+        <label class="chip"><input type="radio" name="precios" value="No, solo cotización"><span>No, solo cotización</span></label>
+        <label class="chip"><input type="radio" name="precios" value="Precios desde"><span>Precios "desde"</span></label>
+        <label class="chip"><input type="radio" name="precios" value="Precios desde solo para hogares"><span>"Desde" solo para hogares</span></label>
+      </div>
+    </div>
+    <div class="nota"><span class="ico">G</span><div>Mucha gente busca <b>"precio fumigación departamento"</b> o <b>"cuánto cuesta desratizar"</b>. Mostrar un precio "desde" para hogares atrae esas búsquedas y filtra curiosos; para empresas conviene cotización (depende de m², riesgo y frecuencia).</div></div>
+    <div class="field" data-key="precios_detalle" data-if="precios=Precios desde|Precios desde solo para hogares">
+      <label class="lbl" for="precios_detalle">Precios de referencia<span class="precarga">◆ Propuesta</span></label>
+      <span class="ayuda">Para hogares, mejor en pesos que en UF. Valores de una propuesta reciente como referencia (bodega de ~1.600 m²):</span>
+      <textarea id="precios_detalle" name="precios_detalle" rows="4">Desratización: 10,5 UF · Sanitización: 7,5 UF · Desinsectación: 11,5 UF (recinto de ~1.600 m²).
+Hogares: desde $_____ (departamento) / desde $_____ (casa).</textarea>
+    </div>
+    <div class="field" data-key="medios_pago">
+      <label class="lbl">Medios de pago</label>
+      <div class="chips" data-name="medios_pago">
+        <label class="chip"><input type="checkbox" name="medios_pago" value="Transferencia"><span>Transferencia</span></label>
+        <label class="chip"><input type="checkbox" name="medios_pago" value="Tarjetas (débito/crédito)"><span>Tarjetas</span></label>
+        <label class="chip"><input type="checkbox" name="medios_pago" value="Factura a 30 días"><span>Factura a 30 días</span></label>
+        <label class="chip"><input type="checkbox" name="medios_pago" value="Efectivo"><span>Efectivo</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4 · CLIENTES Y COBERTURA ========== -->
+<section class="step" data-id="clientes" data-titulo="Clientes y cobertura">
+  <div class="kicker">Paso 4</div>
+  <h2>Clientes y <em>cobertura</em></h2>
+  <p class="lead">A quién le hablamos y dónde. Las comunas que marquen son clave para aparecer en Google Maps.</p>
+
+  <div class="card">
+    <h3><span class="n">01</span> Tipo de cliente</h3>
+    <div class="field" data-key="industrias">
+      <span class="lbl">¿A qué tipo de clientes atienden o quieren atender?<span class="req">*</span></span>
+      <div class="chips" id="chipsSegmentos" data-name="industrias" data-required-group></div>
+      <span class="msg-error">Elige al menos un tipo de cliente.</span>
+    </div>
+    <div class="field" data-key="quien_contrata">
+      <label class="lbl" for="quien_contrata">¿Quién decide la contratación en sus clientes empresa?</label>
+      <input type="text" id="quien_contrata" name="quien_contrata" placeholder="Ej: gerente de operaciones, administrador del condominio, jefe de calidad, encargado de prevención">
+    </div>
+    <div class="field" data-key="dolor_cliente">
+      <label class="lbl" for="dolor_cliente">¿Con qué problema llegan normalmente?</label>
+      <textarea id="dolor_cliente" name="dolor_cliente" rows="3" placeholder="Ej: vieron ratones en la bodega, viene una fiscalización de la SEREMI, auditoría del cliente, plaga de arañas en verano, el mandante exige certificado…"></textarea>
+    </div>
+    <div class="field" data-key="diferenciador">
+      <label class="lbl" for="diferenciador">¿Por qué los eligen a ustedes y no a otra empresa?</label>
+      <textarea id="diferenciador" name="diferenciador" rows="3" placeholder="Ej: rapidez de respuesta, tubos metálicos propios, informes claros, trato directo con el dueño…"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">02</span> Cobertura geográfica</h3>
+    <div class="field" data-key="cobertura">
+      <span class="lbl">¿En qué comunas atienden?</span>
+      <div class="chips" id="chipsComunas" data-name="cobertura"></div>
+    </div>
+    <div class="field" data-key="cobertura_otras">
+      <label class="lbl" for="cobertura_otras">Otras comunas o regiones</label>
+      <input type="text" id="cobertura_otras" name="cobertura_otras" placeholder="Ej: Rancagua, San Antonio; regiones solo para empresas">
+    </div>
+    <div class="field" data-key="comunas_prioritarias">
+      <label class="lbl" for="comunas_prioritarias">Las 3 a 5 comunas donde más les interesa conseguir clientes</label>
+      <input type="text" id="comunas_prioritarias" name="comunas_prioritarias" placeholder="Ej: Peñaflor, Talagante, Maipú, Pudahuel">
+    </div>
+    <div class="nota"><span class="ico">G</span><div>Google prioriza a los negocios <b>más cercanos</b> a quien busca. Para competir fuera de Peñaflor creamos <b>páginas por comuna</b> con contenido real (no copiado), y en esas comunas las reseñas y los trabajos realizados ahí pesan mucho.</div></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">03</span> Respaldo comercial</h3>
+    <div class="field" data-key="clientes_nombres">
+      <label class="lbl" for="clientes_nombres">Empresas o instituciones que les gustaría mostrar como clientes</label>
+      <textarea id="clientes_nombres" name="clientes_nombres" rows="3" placeholder="Ej: empresa de logística (bodega en Pudahuel), colegio X, condominio Y…"></textarea>
+    </div>
+    <div class="nota aviso"><span class="ico">!</span><div>Solo publicamos <b>nombres o logos de clientes con su autorización</b>. A muchas empresas no les gusta aparecer asociadas a "plagas". Sin permiso, hablamos de "bodegas de logística en Pudahuel" sin nombrarlas.</div></div>
+    <div class="field" data-key="autorizacion_logos">
+      <label class="lbl">¿Tienen autorización para mostrarlos?</label>
+      <div class="chips" data-name="autorizacion_logos">
+        <label class="chip"><input type="radio" name="autorizacion_logos" value="Sí, de todos"><span>Sí, de todos</span></label>
+        <label class="chip"><input type="radio" name="autorizacion_logos" value="De algunos"><span>De algunos</span></label>
+        <label class="chip"><input type="radio" name="autorizacion_logos" value="No / no sé"><span>No / no sé</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="testimonios">
+      <label class="lbl" for="testimonios">Testimonios (nombre, cargo o comuna, y texto)</label>
+      <span class="ayuda">Si no tienen, les pasamos un mensaje tipo para pedirlos por WhatsApp.</span>
+      <textarea id="testimonios" name="testimonios" rows="3"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5 · GOOGLE Y PRESENCIA ========== -->
+<section class="step" data-id="google" data-titulo="Google y presencia online">
+  <div class="kicker">Paso 5</div>
+  <h2>Google y <em>presencia online</em></h2>
+  <p class="lead">En este rubro casi todos los clientes nuevos llegan desde Google, muchas veces con urgencia y desde el celular. Estas respuestas definen cómo los vamos a posicionar.</p>
+
+  <div class="card">
+    <h3><span class="n">01</span> Cómo los buscan</h3>
+    <div class="field" data-key="busquedas">
+      <label class="lbl" for="busquedas">¿Qué escribiría un cliente en Google para encontrarlos?</label>
+      <span class="ayuda">Piensen en sus clientes, no en ustedes. No importa si se repiten.</span>
+      <textarea id="busquedas" name="busquedas" rows="3" placeholder="Ej: control de plagas Peñaflor, fumigación de arañas de rincón, empresa desratización bodega, sanitización precio, matar chinches"></textarea>
+    </div>
+    <div class="field" data-key="preguntas_clientes">
+      <label class="lbl" for="preguntas_clientes">Preguntas que les hacen siempre los clientes</label>
+      <span class="ayuda">Las respondemos en la web: Google las muestra como respuesta directa y nos ahorra llamadas.</span>
+      <textarea id="preguntas_clientes" name="preguntas_clientes" rows="3" placeholder="Ej: ¿cuánto rato hay que salir de la casa?, ¿es peligroso para mi perro?, ¿cada cuánto hay que fumigar?, ¿entregan certificado?"></textarea>
+    </div>
+    <div class="field" data-key="competencia">
+      <label class="lbl" for="competencia">Empresas de la competencia que aparecen en Google en su zona</label>
+      <textarea id="competencia" name="competencia" rows="2" placeholder="Nombres o links, y qué les gusta o no de cada una"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">02</span> Ficha de Google y reseñas</h3>
+    <div class="field" data-key="google_business">
+      <label class="lbl">¿Tienen ficha en Google Maps (Perfil de Empresa en Google)?</label>
+      <div class="chips" data-name="google_business">
+        <label class="chip"><input type="radio" name="google_business" value="Sí, la administramos"><span>Sí, la administramos</span></label>
+        <label class="chip"><input type="radio" name="google_business" value="Existe, pero no sabemos quién la administra"><span>Existe, pero no la administramos</span></label>
+        <label class="chip"><input type="radio" name="google_business" value="No, queremos crearla"><span>No, queremos crearla</span></label>
+        <label class="chip"><input type="radio" name="google_business" value="No sé"><span>No sé</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="resenas">
+      <label class="lbl" for="resenas">¿Cuántas reseñas tienen en Google aproximadamente?</label>
+      <select id="resenas" name="resenas">
+        <option value="">Selecciona…</option>
+        <option>Ninguna</option>
+        <option>1 a 10</option>
+        <option>11 a 50</option>
+        <option>Más de 50</option>
+        <option>No sé</option>
+      </select>
+    </div>
+    <div class="nota"><span class="ico">G</span><div>Google ordena los negocios locales por <b>relevancia, distancia y prominencia</b>. La ficha de Google con fotos reales y <b>reseñas constantes</b> suele traer más llamadas que la propia web. Les dejaremos un enlace directo para pedir reseñas después de cada servicio.</div></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">03</span> Dominio y correo</h3>
+    <div class="field" data-key="tiene_dominio">
+      <label class="lbl">¿Tienen dominio (ej: rodentcontrol.cl)?</label>
+      <div class="chips" data-name="tiene_dominio">
+        <label class="chip"><input type="radio" name="tiene_dominio" value="Sí"><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="tiene_dominio" value="No, quiero que ISI lo gestione"><span>No, que ISI lo gestione</span></label>
+        <label class="chip"><input type="radio" name="tiene_dominio" value="No sé"><span>No sé</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="dominio" data-if="tiene_dominio=Sí">
+      <label class="lbl" for="dominio">¿Cuál es y dónde está registrado?</label>
+      <input type="text" id="dominio" name="dominio" placeholder="Ej: rodentcontrol.cl en NIC Chile">
+    </div>
+    <div class="field" data-key="dominio_ideas" data-if="tiene_dominio=No, quiero que ISI lo gestione|No sé">
+      <label class="lbl" for="dominio_ideas">Ideas de dominio</label>
+      <input type="text" id="dominio_ideas" name="dominio_ideas" placeholder="Ej: rodentcontrol.cl (verificamos disponibilidad en NIC Chile)">
+    </div>
+    <div class="field" data-key="correo_corporativo">
+      <label class="lbl">¿Quieren correo con su dominio (ej: contacto@rodentcontrol.cl)?</label>
+      <div class="chips" data-name="correo_corporativo">
+        <label class="chip"><input type="radio" name="correo_corporativo" value="Sí"><span>Sí</span></label>
+        <label class="chip"><input type="radio" name="correo_corporativo" value="Ya tenemos"><span>Ya tenemos</span></label>
+        <label class="chip"><input type="radio" name="correo_corporativo" value="No por ahora"><span>No por ahora</span></label>
+      </div>
+    </div>
+    <div class="nota aviso" data-if="correo_corporativo=No por ahora"><span class="ico">!</span><div>Para clientes empresa, un correo <b>@gmail.com</b> en cotizaciones y certificados resta formalidad, y algunas empresas lo filtran como spam. Un correo con dominio propio cuesta poco y se nota.</div></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="n">04</span> Redes sociales</h3>
+    <div class="grid2">
+      <div class="field" data-key="instagram">
+        <label class="lbl" for="instagram">Instagram</label>
+        <input type="text" id="instagram" name="instagram" placeholder="@usuario">
+      </div>
+      <div class="field" data-key="facebook">
+        <label class="lbl" for="facebook">Facebook</label>
+        <input type="text" id="facebook" name="facebook">
+      </div>
+      <div class="field" data-key="tiktok">
+        <label class="lbl" for="tiktok">TikTok / YouTube</label>
+        <input type="text" id="tiktok" name="tiktok">
+      </div>
+      <div class="field" data-key="linkedin">
+        <label class="lbl" for="linkedin">LinkedIn (empresa)</label>
+        <input type="text" id="linkedin" name="linkedin">
+      </div>
+    </div>
+    <div class="field" data-key="marketing">
+      <label class="lbl">¿Les interesa que ISI gestione Google Ads, redes o reseñas después del lanzamiento?</label>
+      <div class="chips" data-name="marketing">
+        <label class="chip"><input type="radio" name="marketing" value="Sí, cuéntenme"><span>Sí, cuéntenme</span></label>
+        <label class="chip"><input type="radio" name="marketing" value="Más adelante"><span>Más adelante</span></label>
+        <label class="chip"><input type="radio" name="marketing" value="No"><span>No</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6 · FUNCIONALIDADES ========== -->
+<section class="step" data-id="funciones" data-titulo="Funcionalidades">
+  <div class="kicker">Paso 6</div>
+  <h2>Lo que hará la web por <em>ustedes</em></h2>
+  <p class="lead">La web tiene que conseguir llamadas y cotizaciones mientras ustedes están en terreno. Las marcadas como <span class="opcion" style="display:inline"><span class="tag" style="margin:0">Recomendado</span></span> son las que más retorno dan en el rubro.</p>
+  <div class="card">
+    <h3><span class="n">01</span> Funcionalidades</h3>
+    <div class="field" data-key="funcionalidades">
+      <div class="opciones" id="gridFunciones" data-name="funcionalidades"></div>
+    </div>
+    <div class="field" data-key="funcionalidades_otras">
+      <label class="lbl" for="funcionalidades_otras">¿Algo más que les gustaría que hiciera la web?</label>
+      <textarea id="funcionalidades_otras" name="funcionalidades_otras" rows="3"></textarea>
+    </div>
+  </div>
+  <div class="card">
+    <h3><span class="n">02</span> Contenido</h3>
+    <div class="field" data-key="quien_escribe">
+      <label class="lbl">¿Quién redacta los textos?</label>
+      <div class="chips" data-name="quien_escribe">
+        <label class="chip"><input type="radio" name="quien_escribe" value="ISI redacta y nosotros revisamos"><span>ISI redacta y revisamos</span></label>
+        <label class="chip"><input type="radio" name="quien_escribe" value="Nosotros enviamos los textos"><span>Nosotros enviamos los textos</span></label>
+        <label class="chip"><input type="radio" name="quien_escribe" value="Mixto"><span>Mixto</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="publicaciones" data-if="funcionalidades=blog">
+      <label class="lbl">¿Con qué frecuencia podrían publicar en el blog?</label>
+      <div class="chips" data-name="publicaciones">
+        <label class="chip"><input type="radio" name="publicaciones" value="Quincenal"><span>Quincenal</span></label>
+        <label class="chip"><input type="radio" name="publicaciones" value="Mensual"><span>Mensual</span></label>
+        <label class="chip"><input type="radio" name="publicaciones" value="Que lo gestione ISI"><span>Que lo gestione ISI</span></label>
+      </div>
+    </div>
+    <div class="nota" data-if="funcionalidades=blog"><span class="ico">G</span><div>Las plagas son <b>estacionales</b>: arañas y zancudos en verano, roedores en otoño-invierno, hantavirus antes de vacaciones en zonas rurales. Publicar una guía un mes antes de cada temporada es de lo que mejor posiciona en este rubro.</div></div>
+  </div>
+</section>
+
+<!-- ========== 7 · DISEÑO ========== -->
+<section class="step" data-id="diseno" data-titulo="Diseño y estilo">
+  <div class="kicker">Paso 7</div>
+  <h2>Diseño y <em>estilo</em></h2>
+  <p class="lead">Cómo quieren que se sienta la marca.</p>
+  <div class="card">
+    <h3><span class="n">01</span> Estilo visual</h3>
+    <div class="field" data-key="estilo">
+      <span class="lbl">Estilo que los representa (pueden marcar más de uno)</span>
+      <div class="chips" data-name="estilo">
+        <label class="chip"><input type="checkbox" name="estilo" value="Profesional / técnico"><span>Profesional / técnico</span></label>
+        <label class="chip"><input type="checkbox" name="estilo" value="Limpio / higiénico"><span>Limpio / higiénico</span></label>
+        <label class="chip"><input type="checkbox" name="estilo" value="Cercano / familiar"><span>Cercano / familiar</span></label>
+        <label class="chip"><input type="checkbox" name="estilo" value="Industrial / robusto"><span>Industrial / robusto</span></label>
+        <label class="chip"><input type="checkbox" name="estilo" value="Moderno / minimalista"><span>Moderno / minimalista</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="colores">
+      <span class="lbl">Colores</span>
+      <span class="ayuda">El logo actual es en negro y blanco. En el rubro funcionan el verde (salud e higiene), el azul (confianza) y un color de acento fuerte para los botones de llamada.</span>
+      <div class="chips" data-name="colores">
+        <label class="chip"><input type="checkbox" name="colores" value="Negro y blanco (como el logo)"><span>Negro y blanco (como el logo)</span></label>
+        <label class="chip"><input type="checkbox" name="colores" value="Verde higiene / salud"><span>Verde higiene / salud</span></label>
+        <label class="chip"><input type="checkbox" name="colores" value="Azul confianza"><span>Azul confianza</span></label>
+        <label class="chip"><input type="checkbox" name="colores" value="Amarillo / naranjo de acento"><span>Amarillo / naranjo de acento</span></label>
+        <label class="chip"><input type="checkbox" name="colores" value="Que ISI proponga"><span>Que ISI proponga</span></label>
+      </div>
+    </div>
+    <div class="field" data-key="colores_detalle">
+      <label class="lbl" for="colores_detalle">Colores específicos o cosas a evitar</label>
+      <input type="text" id="colores_detalle" name="colores_detalle" placeholder="Ej: mantener el negro del logo; nada de rojo">
+    </div>
+    <div class="field" data-key="referencias">
+      <label class="lbl" for="referencias">Webs que les gusten (de cualquier rubro) y por qué</label>
+      <textarea id="referencias" name="referencias" rows="3"></textarea>
+    </div>
+  </div>
+  <div class="card">
+    <h3><span class="n">02</span> Fotografía</h3>
+    <div class="field" data-key="fotos">
+      <span class="lbl">¿Con qué fotos contamos?</span>
+      <div class="chips" data-name="fotos">
+        <label class="chip"><input type="checkbox" name="fotos" value="Fotos del equipo en terreno"><span>Equipo en terreno</span></label>
+        <label class="chip"><input type="checkbox" name="fotos" value="Fotos de vehículos rotulados"><span>Vehículos rotulados</span></label>
+        <label class="chip"><input type="checkbox" name="fotos" value="Fotos de estaciones y tubos cebaderos instalados"><span>Estaciones y tubos instalados</span></label>
+        <label class="chip"><input type="checkbox" name="fotos" value="Fotos de trabajos (antes y después)"><span>Trabajos (antes y después)</span></label>
+        <label class="chip"><input type="checkbox" name="fotos" value="Necesitamos sesión de fotos"><span>Necesitamos sesión de fotos</span></label>
+        <label class="chip"><input type="checkbox" name="fotos" value="Usar banco de imágenes"><span>Banco de imágenes</span></label>
+      </div>
+    </div>
+    <div class="nota"><span class="ico">i</span><div>Las fotos que más venden en este rubro son las del <b>equipo con uniforme y EPP</b> (traje, guantes, máscara con filtro) y los <b>tubos cebaderos instalados</b>. Las de plagas o roedores muertos las usamos con moderación: generan rechazo en la portada. Las fotos <b>propias</b> también ayudan en Google; las de banco de imágenes no.</div></div>
+    <div class="nota aviso"><span class="ico">!</span><div>Si aparecen <b>instalaciones de clientes</b> o personas, necesitamos su autorización. Y conviene que nadie salga aplicando sin el EPP completo: un cliente empresa lo nota.</div></div>
+  </div>
+</section>
+
+<!-- ========== 8 · ARCHIVOS ========== -->
+<section class="step" data-id="archivos" data-titulo="Archivos">
+  <div class="kicker">Paso 8</div>
+  <h2>Suban sus <em>archivos</em></h2>
+  <p class="lead">Imágenes (JPG, PNG, WEBP, SVG) o PDF, hasta <span id="maxMbTxt">10</span> MB cada uno. Si pesan más o no los tienen a mano, sáltense este paso y nos los mandan por WhatsApp.</p>
+  <div class="card">
+    <div class="field" data-key="arch_logo">
+      <span class="lbl">Logo</span>
+      <label class="drop" data-cat="logo"><input type="file" accept="image/*,.pdf,.svg" multiple><span class="t">🎨 Logo en la mejor calidad que tengan</span><br><span class="d">SVG, AI exportado a PDF o PNG grande con fondo transparente</span></label>
+      <ul class="lista-arch" data-lista="logo"></ul>
+    </div>
+    <div class="field" data-key="arch_resolucion">
+      <span class="lbl">Resolución sanitaria y certificados</span>
+      <label class="drop" data-cat="resolucion"><input type="file" accept="image/*,.pdf" multiple><span class="t">📄 Resolución SEREMI, seguros, cursos</span><br><span class="d">Los usamos para citar bien los números; solo se publican si ustedes lo autorizan</span></label>
+      <ul class="lista-arch" data-lista="resolucion"></ul>
+    </div>
+    <div class="field" data-key="arch_fotos_equipo">
+      <span class="lbl">Fotos del equipo y vehículos</span>
+      <label class="drop" data-cat="fotos_equipo"><input type="file" accept="image/*" multiple><span class="t">🧑‍🔧 Equipo, uniformes, vehículos</span><br><span class="d">Con buena luz; idealmente horizontales</span></label>
+      <ul class="lista-arch" data-lista="fotos_equipo"></ul>
+    </div>
+    <div class="field" data-key="arch_fotos_trabajo">
+      <span class="lbl">Fotos de trabajos</span>
+      <label class="drop" data-cat="fotos_trabajo"><input type="file" accept="image/*" multiple><span class="t">🪤 Estaciones cebaderas, aplicaciones, antes y después</span><br><span class="d">Recuerden: autorización del cliente si se reconoce el lugar</span></label>
+      <ul class="lista-arch" data-lista="fotos_trabajo"></ul>
+    </div>
+    <div class="field" data-key="arch_documentos">
+      <span class="lbl">Propuestas, fichas técnicas u otros</span>
+      <label class="drop" data-cat="documentos"><input type="file" accept="image/*,.pdf" multiple><span class="t">📎 Cotizaciones tipo, fichas técnicas, hojas de seguridad, certificado de aplicación de ejemplo</span></label>
+      <ul class="lista-arch" data-lista="documentos"></ul>
+    </div>
+    <div class="nota"><span class="ico">i</span><div>Los archivos <b>no se guardan en el borrador</b>: si cierran la página antes de enviar, tendrán que volver a adjuntarlos.</div></div>
+  </div>
+</section>
+
+<!-- ========== 9 · PLAZOS Y CIERRE ========== -->
+<section class="step" data-id="cierre" data-titulo="Plazos y cierre">
+  <div class="kicker">Paso 9</div>
+  <h2>Plazos y <em>cierre</em></h2>
+  <p class="lead">Último paso antes de revisar.</p>
+  <div class="card">
+    <div class="grid2">
+      <div class="field" data-key="fecha_lanzamiento">
+        <label class="lbl" for="fecha_lanzamiento">¿Para cuándo les gustaría tenerla?</label>
+        <input type="date" id="fecha_lanzamiento" name="fecha_lanzamiento">
+      </div>
+      <div class="field" data-key="urgencia">
+        <label class="lbl" for="urgencia">¿Hay algo que dependa de esa fecha?</label>
+        <input type="text" id="urgencia" name="urgencia" placeholder="Ej: temporada de verano, licitación, nuevo vehículo">
+      </div>
+    </div>
+    <div class="field" data-key="presupuesto">
+      <label class="lbl" for="presupuesto">Presupuesto referencial (opcional)</label>
+      <select id="presupuesto" name="presupuesto">
+        <option value="">Prefiero no indicarlo</option>
+        <option>Menos de $300.000</option>
+        <option>$300.000 – $600.000</option>
+        <option>$600.000 – $1.000.000</option>
+        <option>Más de $1.000.000</option>
+        <option>Necesitamos una propuesta para decidir</option>
+      </select>
+    </div>
+    <div class="field" data-key="reunion">
+      <label class="lbl" for="reunion">¿Cuándo les acomoda una reunión para revisar el brief?</label>
+      <input type="text" id="reunion" name="reunion" placeholder="Ej: martes o jueves después de las 18:00, por Meet">
+    </div>
+    <div class="field" data-key="comentarios">
+      <label class="lbl" for="comentarios">Comentarios finales</label>
+      <textarea id="comentarios" name="comentarios" rows="4"></textarea>
+    </div>
+  </div>
+  <div class="card">
+    <div class="field" data-key="consentimiento">
+      <div class="chips" data-name="consentimiento" data-required-group>
+        <label class="chip"><input type="checkbox" name="consentimiento" value="Acepto"><span>Autorizamos a ISI LABS SpA a usar esta información solo para desarrollar nuestro sitio web.<span class="req" style="color:var(--magenta)">*</span></span></label>
+      </div>
+      <span class="msg-error">Necesitamos su autorización para continuar.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10 · REVISIÓN ========== -->
+<section class="step" data-id="revision" data-titulo="Revisión">
+  <div class="kicker no-print">Revisión final</div>
+  <h2>Revisen sus <em>respuestas</em></h2>
+  <p class="lead no-print">Si todo está bien, envíen. Pueden volver a cualquier sección con "Editar".</p>
+  <div class="card" id="resumen"></div>
+  <div class="no-print" style="text-align:center">
+    <button type="button" class="btn btn-sec" id="btnImprimir">⬇ Guardar copia en PDF</button>
+  </div>
+</section>
+
+</form>
+<footer class="firma">ISI LABS SpA · Complejo por dentro. Ísi por fuera.</footer>
+</div>
+</main>
+
+<!-- =================== NAVEGACIÓN =================== -->
+<nav class="pie">
+  <div class="wrap">
+    <div class="pie-in">
+      <button type="button" class="btn btn-sec" id="btnAtras">← Atrás</button>
+      <span class="espacio"></span>
+      <button type="button" class="btn btn-pri" id="btnSig">Comenzar →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- =================== OVERLAYS =================== -->
+<div class="overlay" id="ovEnvio" role="dialog" aria-live="polite">
+  <div class="box">
+    <div class="spinner"></div>
+    <h2>Enviando…</h2>
+    <p>No cierres esta página.</p>
+    <div class="det-envio" id="detEnvio"></div>
+  </div>
+</div>
+
+<div class="overlay" id="ovOk" role="dialog">
+  <div class="box">
+    <div class="check">✓</div>
+    <h2>¡Listo, <em id="okNombre">equipo</em>!</h2>
+    <p>Recibimos tu brief. Te contactaremos para agendar la reunión de revisión.</p>
+    <div class="folio" id="okFolio">—</div>
+    <p style="font-size:14px">Guarda este número de folio como referencia.</p>
+    <div class="acciones-ok">
+      <button type="button" class="btn btn-sec" id="btnCopiaOk">⬇ Descargar copia</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="ovOffline" role="dialog">
+  <div class="box">
+    <div class="check" style="background:var(--aviso);color:var(--noche)">!</div>
+    <h2>Casi listo</h2>
+    <p id="offlineTxt">Descargamos un archivo con tus respuestas. Envíalo por correo a ISI LABS junto con tus archivos adjuntos.</p>
+    <div class="acciones-ok">
+      <a class="btn btn-menta" id="btnMailto" href="#">✉ Abrir correo</a>
+      <button type="button" class="btn btn-sec" id="btnCerrarOffline">Volver</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN
+   ========================================================= */
+const CONFIG = {
+  // URL del Web App de Apps Script (termina en /exec). Si queda vacía,
+  // el formulario funciona en modo sin servidor: descarga las respuestas
+  // y abre un correo para enviarlas.
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwAhsuei7f-JfdP2DzCv8-XXBeLL1zpTVkDKTcYTSLflYVlCA3hNdzer9psWSK2GR55/exec',
+  CLIENTE: 'Rodent Control',
+  CLIENTE_ID: 'rodent-control',
+  CORREO_ISI: 'sebastian@isilabs.cl',
+  LOGO_URL: '',                 // opcional: URL del logo oficial (reemplaza el SVG)
+  MAX_FILE_MB: 10,
+  MAX_TOTAL_MB: 80,
+  STORAGE_KEY: 'isi_brief_rodent_control_v1',
+  REINTENTOS: 3
+};
+
+/* =========================================================
+   CATÁLOGOS (servicios, plagas, segmentos, comunas, funcionalidades)
+   [id, título, descripción, precargado]
+   ========================================================= */
+const SERVICIOS = [
+  ['desratizacion','Desratización','Control de ratas y ratones con estaciones o tubos cebaderos, rodenticidas registrados en ISP y monitoreo periódico.',true],
+  ['desinsectacion','Desinsectación / fumigación','Cucarachas, moscas, zancudos, hormigas, pulgas y arañas, por pulverización, nebulización o gel.',true],
+  ['sanitizacion','Sanitización y desinfección','Ambientes y superficies con productos autorizados por ISP contra bacterias, virus y hongos.',true],
+  ['mip','Programa de Manejo Integrado de Plagas (MIP)','Contrato periódico con inspecciones, mapa de estaciones, registros e informes para auditorías y fiscalizaciones.',false],
+  ['certificados','Certificado de aplicación','Documento por cada servicio, exigido en fiscalizaciones de la SEREMI, por mandantes y en auditorías.',false],
+  ['arana','Control de araña de rincón','Tratamiento específico para Loxosceles laeta, la araña más peligrosa de Chile. Muy buscado en verano.',false],
+  ['chinches','Control de chinches','Tratamiento de colchones, muebles y habitaciones, con seguimiento. Clave para hoteles y hogares.',false],
+  ['termitas','Control de termitas','Inspección y tratamiento de maderas y estructuras.',false],
+  ['granos','Plagas de productos almacenados','Polillas, gorgojos y escarabajos en bodegas de alimentos, granos y packing.',false],
+  ['aves','Control de palomas y aves','Mallas, púas y sistemas disuasivos en techos, galpones y fachadas.',false],
+  ['avispas','Retiro de avispas y abejas','Nidos de avispa chaqueta amarilla; las abejas se reubican con apicultor.',false],
+  ['hantavirus','Prevención de hantavirus','Desratización y protocolo de limpieza en parcelas, casas de campo y bodegas cerradas.',false],
+  ['estanques','Limpieza y desinfección de estanques de agua','Para edificios, colegios e industrias, con certificado.',false],
+  ['tubos','Venta e instalación de tubos cebaderos metálicos','Producto propio: durable, reutilizable y reciclable, con instalación y certificación.',true]
+];
+
+const PLAGAS = ['Ratas','Ratones','Cucarachas','Arañas de rincón','Arañas en general','Chinches','Pulgas','Garrapatas','Moscas','Zancudos','Hormigas','Termitas','Polillas','Gorgojos','Avispas','Abejas','Palomas','Virus, bacterias y hongos'];
+const PLAGAS_PRECARGA = ['Ratas','Ratones','Arañas en general','Moscas','Zancudos','Virus, bacterias y hongos'];
+
+const SEGMENTOS = ['Hogares y familias','Condominios y edificios','Bodegas, logística y transporte','Industria alimentaria y plantas','Restaurantes, casinos y cafeterías','Supermercados y retail','Colegios y jardines infantiles','Clínicas y centros de salud','Oficinas','Hoteles y hostales','Agrícola, parcelas y packing','Construcción e inmobiliarias','Municipalidades y sector público'];
+const SEGMENTOS_PRECARGA = ['Bodegas, logística y transporte'];
+
+const COMUNAS = ['Peñaflor','Talagante','Padre Hurtado','El Monte','Isla de Maipo','Calera de Tango','Maipú','Cerrillos','Pudahuel','Estación Central','Santiago Centro','Quilicura','Lampa','San Bernardo','Buin y Paine','Melipilla','Curacaví','Puente Alto','La Florida','Providencia, Ñuñoa y Las Condes','Toda la Región Metropolitana'];
+const COMUNAS_PRECARGA = ['Peñaflor','Pudahuel'];
+
+const FUNCIONALIDADES = [
+  ['llamar','Botón "Llamar ahora" fijo en el celular','Ante una urgencia (un ratón en la cocina) la gente llama, no escribe. El botón siempre visible multiplica las llamadas.',true],
+  ['whatsapp','Botón de WhatsApp flotante','Con mensaje precargado: "Hola, quiero cotizar control de…".',true],
+  ['cotizacion','Formulario de cotización con foto','Pide tipo de plaga, tipo de recinto, m², comuna y una foto. Llegan a la llamada con el precio casi listo.',true],
+  ['paginas_servicio','Una página por servicio y plaga','Google posiciona mejor una página específica ("control de chinches") que una lista genérica de servicios.',true],
+  ['paginas_comuna','Páginas por comuna (SEO local)','"Control de plagas en Peñaflor", "Desratización en Maipú"… con contenido propio de cada zona.',true],
+  ['seo_tecnico','SEO técnico y ficha de negocio local','Web rápida en celular, datos estructurados de empresa local, Search Console y ficha de Google conectada.',true],
+  ['privacidad','Política de privacidad y aviso de cookies','Necesaria al recibir datos y fotos de clientes; la nueva Ley de Datos Personales (21.719) sube las exigencias.',true],
+  ['empresas','Sección "Para empresas"','Programas MIP, certificados, informes para auditorías y resolución sanitaria. Habla el idioma de un jefe de operaciones o de calidad.',false],
+  ['resenas','Reseñas de Google en la web','Muestra las opiniones reales de la ficha de Google y un botón para dejar una nueva.',false],
+  ['verificacion','Verificación de certificados por QR o folio','El cliente o un fiscalizador valida en la web que el certificado de aplicación es auténtico.',false],
+  ['portal','Portal de clientes empresa','Certificados, informes MIP y mapa de estaciones descargables por cliente. Ideal como fase 2.',false],
+  ['identificador','Guía "¿Qué plaga tengo?"','Fotos y señales para reconocer cada plaga. Atrae muchas búsquedas y termina en cotización.',false],
+  ['blog','Blog de guías y temporadas','Consejos de prevención, hantavirus, arañas en verano. Mejora el posicionamiento en Google.',false],
+  ['agenda','Agenda online de visitas','El cliente elige día y bloque para la inspección o el servicio.',false],
+  ['faq','Preguntas frecuentes','Tiempo de reingreso, mascotas, frecuencia, certificados. Google las muestra como respuesta directa.',false],
+  ['galeria','Galería de trabajos','Prueba visual del trabajo en terreno, siempre con autorización.',false]
+];
+
+/* =========================================================
+   ESTADO
+   ========================================================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const form = $('#brief');
+const pasos = $$('.step');
+let pasoActual = 0;
+const archivos = {};          // { categoria: [File, ...] }
+let timerGuardado = null;
+
+/* =========================================================
+   RENDER DE CATÁLOGOS
+   ========================================================= */
+function escaparHtml(t){ return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function chipsHtml(name, lista, precarga){
+  return lista.map(i => `<label class="chip"><input type="checkbox" name="${name}" value="${escaparHtml(i)}" ${precarga.includes(i)?'checked':''}><span>${escaparHtml(i)}</span></label>`).join('');
+}
+
+function opcionesHtml(name, lista, conTag){
+  return lista.map(([id,t,d,pre]) =>
+    `<label class="opcion"><input type="checkbox" name="${name}" value="${id}" data-texto="${escaparHtml(t)}" ${pre?'checked':''}><span class="caja"><span class="t">${escaparHtml(t)}${pre&&conTag?'<span class="tag">Recomendado</span>':''}</span><span class="d">${escaparHtml(d)}</span></span></label>`).join('');
+}
+
+function renderCatalogos(){
+  $('#gridServicios').innerHTML = opcionesHtml('servicios', SERVICIOS, false);
+  $('#gridFunciones').innerHTML = opcionesHtml('funcionalidades', FUNCIONALIDADES, true);
+  $('#chipsPlagas').innerHTML = chipsHtml('plagas', PLAGAS, PLAGAS_PRECARGA);
+  $('#chipsSegmentos').innerHTML = chipsHtml('industrias', SEGMENTOS, SEGMENTOS_PRECARGA);
+  $('#chipsComunas').innerHTML = chipsHtml('cobertura', COMUNAS, COMUNAS_PRECARGA);
+
+  // Lista de pasos en la bienvenida
+  $('#listaPasos').innerHTML = pasos.slice(1, -1).map((p,i) =>
+    `<li><i>${String(i+1).padStart(2,'0')}</i>${escaparHtml(p.dataset.titulo)}</li>`).join('');
+
+  $('#maxMbTxt').textContent = CONFIG.MAX_FILE_MB;
+  $('#chipCliente').textContent = CONFIG.CLIENTE;
+
+  if (CONFIG.LOGO_URL) {
+    const img = document.createElement('img');
+    img.src = CONFIG.LOGO_URL; img.alt = 'ISI LABS'; img.style.height = '40px';
+    $('#logoSvg').replaceWith(img);
+  }
+}
+
+/* =========================================================
+   SERIALIZACIÓN / BORRADOR
+   ========================================================= */
+function leerDatos(){
+  const datos = {};
+  for (const el of form.elements) {
+    if (!el.name || el.type === 'file') continue;
+    if (el.type === 'checkbox') {
+      if (!datos[el.name]) datos[el.name] = [];
+      if (el.checked) datos[el.name].push(el.value);
+    } else if (el.type === 'radio') {
+      if (!(el.name in datos)) datos[el.name] = '';
+      if (el.checked) datos[el.name] = el.value;
+    } else {
+      datos[el.name] = el.value.trim();
+    }
+  }
+  return datos;
+}
+
+function escribirDatos(datos){
+  for (const el of form.elements) {
+    if (!el.name || el.type === 'file' || !(el.name in datos)) continue;
+    const v = datos[el.name];
+    if (el.type === 'checkbox') el.checked = Array.isArray(v) && v.includes(el.value);
+    else if (el.type === 'radio') el.checked = (v === el.value);
+    else el.value = v;
+  }
+}
+
+function guardarBorrador(){
+  try {
+    localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ datos: leerDatos(), paso: pasoActual, t: Date.now() }));
+    const g = $('#guardado'); g.classList.add('on');
+    clearTimeout(timerGuardado); timerGuardado = setTimeout(() => g.classList.remove('on'), 1600);
+  } catch (e) { /* Safari privado u otro bloqueo: seguimos sin borrador */ }
+}
+
+function cargarBorrador(){
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+    if (!raw) return 0;
+    const b = JSON.parse(raw);
+    if (b && b.datos) escribirDatos(b.datos);
+    return Math.min(b.paso || 0, pasos.length - 1);
+  } catch (e) { return 0; }
+}
+
+function borrarBorrador(){ try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch(e){} }
+
+/* =========================================================
+   CAMPOS CONDICIONALES  (data-if="campo=valor1|valor2")
+   ========================================================= */
+function aplicarCondiciones(){
+  const datos = leerDatos();
+  $$('[data-if]').forEach(el => {
+    const [campo, vals] = el.dataset.if.split('=');
+    const opciones = vals.split('|');
+    const actual = datos[campo];
+    const visible = Array.isArray(actual) ? actual.some(v => opciones.includes(v)) : opciones.includes(actual);
+    el.style.display = visible ? '' : 'none';
+    el.dataset.oculto = visible ? '' : '1';
+  });
+}
+
+/* =========================================================
+   VALIDACIÓN
+   ========================================================= */
+function validarPaso(idx){
+  const paso = pasos[idx];
+  let ok = true, primero = null;
+  $$('.field', paso).forEach(f => {
+    if (f.dataset.oculto === '1' || f.closest('[data-oculto="1"]')) return;
+    let valido = true;
+    const grupo = $('[data-required-group]', f);
+    if (grupo) {
+      valido = $$('input', grupo).some(i => i.checked);
+    } else {
+      $$('input[required],select[required],textarea[required]', f).forEach(i => {
+        if (!i.value.trim()) valido = false;
+        else if (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim())) valido = false;
+      });
+    }
+    f.classList.toggle('invalido', !valido);
+    if (!valido) { ok = false; primero = primero || f; }
+  });
+  if (primero) {
+    primero.scrollIntoView({ behavior:'smooth', block:'center' });
+    toast('Revisa los campos marcados');
+  }
+  return ok;
+}
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+function irA(idx, validar=true){
+  if (validar && idx > pasoActual) {
+    for (let i = pasoActual; i < idx; i++) {
+      if (!validarPaso(i)) { mostrarPaso(i); return; }
+    }
+  }
+  mostrarPaso(idx);
+}
+
+function mostrarPaso(idx){
+  pasoActual = Math.max(0, Math.min(idx, pasos.length - 1));
+  pasos.forEach((p,i) => p.classList.toggle('activo', i === pasoActual));
+  const total = pasos.length - 1;
+  $('#progBar').style.width = (pasoActual / total * 100) + '%';
+  const p = pasos[pasoActual];
+  $('#progTxt').textContent = pasoActual === 0 ? 'Inicio'
+    : pasoActual === total ? 'Revisión final'
+    : `Paso ${pasoActual} de ${total - 1} · ${p.dataset.titulo}`;
+  $('#btnAtras').style.visibility = pasoActual === 0 ? 'hidden' : 'visible';
+  const sig = $('#btnSig');
+  sig.textContent = pasoActual === 0 ? 'Comenzar →' : pasoActual === total ? 'Enviar brief ✓' : pasoActual === total - 1 ? 'Revisar →' : 'Siguiente →';
+  if (pasoActual === total) renderResumen();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  guardarBorrador();
+}
+
+/* =========================================================
+   RESUMEN
+   ========================================================= */
+function textoValor(f, datos){
+  const key = f.dataset.key;
+  if (key.startsWith('arch_')) {
+    const cat = $('.drop', f)?.dataset.cat;
+    const lista = archivos[cat] || [];
+    return lista.length ? lista.map(a => a.name).join('\n') : '';
+  }
+  const v = datos[key];
+  if (Array.isArray(v)) {
+    return v.map(val => {
+      const inp = form.querySelector(`input[name="${key}"][value="${CSS.escape(val)}"]`);
+      return '• ' + (inp?.dataset.texto || val);
+    }).join('\n');
+  }
+  return v || '';
+}
+
+function construirResumen(){
+  const datos = leerDatos();
+  const secciones = [];
+  pasos.slice(1, -1).forEach((p, i) => {
+    const filas = [];
+    $$('.field', p).forEach(f => {
+      if (!f.dataset.key || f.dataset.oculto === '1') return;
+      const lblEl = $('.lbl', f);
+      let pregunta = lblEl ? lblEl.cloneNode(true) : null;
+      if (pregunta) { $$('.req,.precarga', pregunta).forEach(x => x.remove()); pregunta = pregunta.textContent.trim(); }
+      if (f.dataset.key === 'consentimiento') pregunta = 'Autorización de uso de datos';
+      filas.push({ seccion: p.dataset.titulo, pregunta: pregunta || f.dataset.key, respuesta: textoValor(f, datos), key: f.dataset.key });
+    });
+    secciones.push({ idx: i + 1, titulo: p.dataset.titulo, filas });
+  });
+  return secciones;
+}
+
+function renderResumen(){
+  const secs = construirResumen();
+  $('#resumen').innerHTML = secs.map(s => `
+    <div class="resumen-sec">
+      <h4>${escaparHtml(s.titulo)} <button type="button" class="no-print" data-ir="${s.idx}">Editar</button></h4>
+      <dl>${s.filas.map(f => `<dt>${escaparHtml(f.pregunta)}</dt><dd class="${f.respuesta?'':'vacio'}">${f.respuesta ? escaparHtml(f.respuesta) : 'Sin respuesta'}</dd>`).join('')}</dl>
+    </div>`).join('');
+  $$('[data-ir]', $('#resumen')).forEach(b => b.onclick = () => mostrarPaso(+b.dataset.ir));
+}
+
+function resumenTextoPlano(){
+  return construirResumen().map(s =>
+    `== ${s.titulo.toUpperCase()} ==\n` + s.filas.map(f => `${f.pregunta}:\n${f.respuesta || '—'}`).join('\n\n')
+  ).join('\n\n\n');
+}
+
+/* =========================================================
+   ARCHIVOS
+   ========================================================= */
+function totalMB(){
+  return Object.values(archivos).flat().reduce((s,f) => s + f.size, 0) / 1048576;
+}
+
+function agregarArchivos(cat, lista){
+  archivos[cat] = archivos[cat] || [];
+  for (const f of lista) {
+    const mb = f.size / 1048576;
+    const tipoOk = /^image\//.test(f.type) || f.type === 'application/pdf' || /\.(svg|pdf)$/i.test(f.name);
+    if (!tipoOk) { toast(`"${f.name}" no es imagen ni PDF`); continue; }
+    if (mb > CONFIG.MAX_FILE_MB) { toast(`"${f.name}" supera ${CONFIG.MAX_FILE_MB} MB`); continue; }
+    if (totalMB() + mb > CONFIG.MAX_TOTAL_MB) { toast(`Superas el máximo total de ${CONFIG.MAX_TOTAL_MB} MB`); break; }
+    if (archivos[cat].some(a => a.name === f.name && a.size === f.size)) continue;
+    archivos[cat].push(f);
+  }
+  renderArchivos(cat);
+}
+
+function renderArchivos(cat){
+  const ul = $(`[data-lista="${cat}"]`);
+  ul.innerHTML = (archivos[cat] || []).map((f,i) =>
+    `<li><span>${escaparHtml(f.name)}</span><small>${(f.size/1048576).toFixed(1)} MB</small><button type="button" aria-label="Quitar" data-cat="${cat}" data-i="${i}">×</button></li>`).join('');
+  $$('button', ul).forEach(b => b.onclick = () => { archivos[b.dataset.cat].splice(+b.dataset.i, 1); renderArchivos(b.dataset.cat); });
+}
+
+function initArchivos(){
+  $$('.drop').forEach(d => {
+    const cat = d.dataset.cat, inp = $('input', d);
+    inp.addEventListener('change', () => { agregarArchivos(cat, inp.files); inp.value = ''; });
+    ['dragenter','dragover'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.add('sobre'); }));
+    ['dragleave','drop'].forEach(ev => d.addEventListener(ev, e => { e.preventDefault(); d.classList.remove('sobre'); }));
+    d.addEventListener('drop', e => agregarArchivos(cat, e.dataTransfer.files));
+  });
+}
+
+function aBase64(file){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(',')[1]);
+    r.onerror = () => rej(new Error('No se pudo leer ' + file.name));
+    r.readAsDataURL(file);
+  });
+}
+
+/* =========================================================
+   ENVÍO
+   ========================================================= */
+function nuevoId(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+async function postConReintento(payload){
+  let ultimoError;
+  for (let intento = 1; intento <= CONFIG.REINTENTOS; intento++) {
+    try {
+      // text/plain evita el preflight CORS en Apps Script
+      const r = await fetch(CONFIG.APPS_SCRIPT_URL, { method:'POST', body: JSON.stringify(payload) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'Error del servidor');
+      return j;
+    } catch (e) {
+      ultimoError = e;
+      if (intento < CONFIG.REINTENTOS) await new Promise(r => setTimeout(r, 1200 * intento));
+    }
+  }
+  throw ultimoError;
+}
+
+async function enviar(){
+  if (!validarPaso(pasos.length - 2)) { mostrarPaso(pasos.length - 2); return; }
+  const datos = leerDatos();
+
+  if (!CONFIG.APPS_SCRIPT_URL) { envioSinServidor(datos); return; }
+
+  const ov = $('#ovEnvio'), det = $('#detEnvio');
+  ov.classList.add('on'); $('#btnSig').disabled = true;
+  const submissionId = nuevoId();
+  const subidos = [];
+  try {
+    const lista = Object.entries(archivos).flatMap(([cat, fs]) => fs.map(f => [cat, f]));
+    for (let i = 0; i < lista.length; i++) {
+      const [cat, f] = lista[i];
+      det.textContent = `Subiendo archivo ${i+1} de ${lista.length}: ${f.name}`;
+      const r = await postConReintento({
+        action:'upload', submissionId, cliente: CONFIG.CLIENTE, categoria: cat,
+        nombre: f.name, mimeType: f.type || 'application/octet-stream', data: await aBase64(f)
+      });
+      subidos.push({ categoria: cat, nombre: f.name, url: r.url });
+    }
+    det.textContent = 'Registrando respuestas…';
+    const r = await postConReintento({
+      action:'submit', submissionId, cliente: CONFIG.CLIENTE, clienteId: CONFIG.CLIENTE_ID,
+      enviadoEn: new Date().toISOString(), userAgent: navigator.userAgent,
+      respuestas: datos, resumen: construirResumen().flatMap(s => s.filas.map(({seccion,pregunta,respuesta}) => ({seccion,pregunta,respuesta}))),
+      archivos: subidos
+    });
+    ov.classList.remove('on');
+    $('#okFolio').textContent = r.folio || submissionId.slice(0,8).toUpperCase();
+    $('#okNombre').textContent = (datos.nombre || 'equipo').split(' ')[0];
+    $('#ovOk').classList.add('on');
+    borrarBorrador();
+  } catch (e) {
+    ov.classList.remove('on');
+    toast('No pudimos enviar: ' + e.message + '. Tus respuestas siguen guardadas.');
+    envioSinServidor(datos, true);
+  } finally {
+    $('#btnSig').disabled = false;
+  }
+}
+
+function descargarCopia(){
+  const texto = `BRIEF SITIO WEB · ${CONFIG.CLIENTE}\nISI LABS SpA · ${new Date().toLocaleString('es-CL')}\n\n` + resumenTextoPlano();
+  const blob = new Blob([texto], { type:'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `brief-web-${CONFIG.CLIENTE_ID}-${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function envioSinServidor(datos, porError=false){
+  descargarCopia();
+  const asunto = `Brief sitio web · ${datos.nombre || CONFIG.CLIENTE}`;
+  const cuerpo = `Hola equipo ISI LABS,\n\nAdjunto el archivo con mis respuestas del brief (se descargó en mi dispositivo) y mis archivos.\n\nSaludos,\n${datos.nombre || ''}`;
+  $('#btnMailto').href = `mailto:${CONFIG.CORREO_ISI}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  $('#offlineTxt').textContent = (porError ? 'Hubo un problema de conexión. ' : '') +
+    `Descargamos un archivo con tus respuestas. Envíalo a ${CONFIG.CORREO_ISI} junto con tus archivos (logo, fotos, resolución sanitaria).`;
+  $('#ovOffline').classList.add('on');
+}
+
+/* =========================================================
+   UTILIDADES UI
+   ========================================================= */
+let timerToast;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(timerToast); timerToast = setTimeout(() => t.classList.remove('on'), 3200);
+}
+
+/* =========================================================
+   INICIO
+   ========================================================= */
+function init(){
+  renderCatalogos();
+  initArchivos();
+  const pasoGuardado = cargarBorrador();
+  aplicarCondiciones();
+
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field'); if (f) f.classList.remove('invalido');
+    guardarBorrador();
+  });
+  form.addEventListener('change', e => {
+    const f = e.target.closest('.field'); if (f) f.classList.remove('invalido');
+    aplicarCondiciones(); guardarBorrador();
+  });
+  form.addEventListener('submit', e => e.preventDefault());
+
+  $('#btnSig').onclick = () => pasoActual === pasos.length - 1 ? enviar() : irA(pasoActual + 1);
+  $('#btnAtras').onclick = () => mostrarPaso(pasoActual - 1);
+  $('#btnImprimir').onclick = () => window.print();
+  $('#btnCopiaOk').onclick = descargarCopia;
+  $('#btnCerrarOffline').onclick = () => $('#ovOffline').classList.remove('on');
+
+  mostrarPaso(pasoGuardado);
+  if (pasoGuardado > 0) toast('Retomamos tu borrador donde lo dejaste');
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
